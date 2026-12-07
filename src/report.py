@@ -12,6 +12,7 @@ REASONS = {
     "insufficient_funds": "موجودی ناکافی",
     "unknown_original": "خرید مرجع نامعتبر",
     "refund_exceeds": "بیشتر از مانده خرید",
+    "out_of_window": "خارج از مهلت",
 }
 DIGITS = str.maketrans("0123456789,-", "۰۱۲۳۴۵۶۷۸۹٬−")
 

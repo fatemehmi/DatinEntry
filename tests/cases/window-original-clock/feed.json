@@ -1,0 +1,14 @@
+{
+  "feeBps": 0,
+  "feeRounding": 10,
+  "refundWindowDays": 1,
+  "accounts": [
+    { "accountId": "A", "openingBalance": 100 }
+  ],
+  "txs": [
+    { "txId": "R2", "type": "refund", "accountId": "A", "amount": 5, "at": "2026-01-02T19:05:01Z", "originalTxId": "P" },
+    { "txId": "R", "type": "refund", "accountId": "A", "amount": 10, "at": "2026-01-02T19:04:59Z", "originalTxId": "P" },
+    { "txId": "P", "type": "purchase", "accountId": "A", "amount": 20, "at": "2026-01-02T19:00:00Z" },
+    { "txId": "P", "type": "purchase", "accountId": "A", "amount": 20, "at": "2026-01-02T00:05:00+05:00" }
+  ]
+}

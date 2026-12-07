@@ -1,0 +1,24 @@
+{
+  "accounts": [
+    { "accountId": "A", "openingBalance": 100, "balance": 80, "feesPaid": 0 },
+    { "accountId": "B", "openingBalance": 0, "balance": 0, "feesPaid": 0 }
+  ],
+  "fees": {
+    "collected": 0
+  },
+  "applied": [
+    { "txId": "P", "type": "purchase", "amount": 100, "fee": 0 },
+    { "txId": "before", "type": "refund", "amount": 20, "fee": 0 },
+    { "txId": "exact", "type": "refund", "amount": 60, "fee": 0 }
+  ],
+  "rejected": [
+    { "txId": "late", "reason": "out_of_window" },
+    { "txId": "small", "reason": "out_of_window" },
+    { "txId": "wrong", "reason": "unknown_original" }
+  ],
+  "totals": {
+    "topup": 0,
+    "purchase": 100,
+    "refund": 80
+  }
+}

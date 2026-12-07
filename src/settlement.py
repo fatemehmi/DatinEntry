@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 
 
 def purchase_fee(amount, bps, rounding):
@@ -10,6 +10,7 @@ def purchase_fee(amount, bps, rounding):
 class Purchase:
     account_id: str
     remaining: int
+    at: datetime
 
 
 def settle(feed):
@@ -22,8 +23,9 @@ def settle(feed):
     applied = []
     rejected = []
     totals = {"topup": 0, "purchase": 0, "refund": 0}
+    window = timedelta(days=feed["refundWindowDays"]) if "refundWindowDays" in feed else None
 
-    def apply(tx):
+    def apply(tx, at):
         tx_id = tx["txId"]
         kind = tx["type"]
         account_id = tx["accountId"]
@@ -45,13 +47,15 @@ def settle(feed):
             fee = purchase_fee(amount, feed["feeBps"], feed["feeRounding"])
             if account["balance"] < amount + fee:
                 return "insufficient_funds"
-            purchases[tx_id] = Purchase(account_id, amount)
+            purchases[tx_id] = Purchase(account_id, amount, at)
             account["balance"] -= amount + fee
             account["feesPaid"] += fee
         elif kind == "refund":
             purchase = purchases.get(reference)
             if purchase is None or purchase.account_id != account_id:
                 return "unknown_original"
+            if window is not None and at - purchase.at > window:
+                return "out_of_window"
             if amount > purchase.remaining:
                 return "refund_exceeds"
             purchase.remaining -= amount
@@ -63,12 +67,10 @@ def settle(feed):
         applied.append({"txId": tx_id, "type": kind, "amount": amount, "fee": fee})
         return None
 
-    ordered = sorted(
-        feed["txs"],
-        key=lambda tx: (datetime.fromisoformat(tx["at"]), tx["txId"]),
-    )
-    for tx in ordered:
-        reason = apply(tx)
+    # Each (instant, txId) pair is unique in a valid feed.
+    ordered = sorted((datetime.fromisoformat(tx["at"]), tx["txId"], tx) for tx in feed["txs"])
+    for at, _, tx in ordered:
+        reason = apply(tx, at)
         if reason is not None:
             rejected.append({"txId": tx["txId"], "reason": reason})
 
