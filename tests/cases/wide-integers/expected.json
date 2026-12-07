@@ -1,0 +1,42 @@
+{
+  "accounts": [
+    { "accountId": "A", "openingBalance": 0, "balance": 2390000000, "feesPaid": 10000000 }
+  ],
+  "fees": {
+    "collected": 10000000
+  },
+  "applied": [
+    { "txId": "t0", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t1", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t2", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t3", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t4", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t5", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t6", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t7", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t8", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t9", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t10", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t11", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t12", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t13", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t14", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t15", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t16", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t17", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t18", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t19", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t20", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t21", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t22", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t23", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "t24", "type": "topup", "amount": 100000000, "fee": 0 },
+    { "txId": "P", "type": "purchase", "amount": 100000000, "fee": 10000000 }
+  ],
+  "rejected": [],
+  "totals": {
+    "topup": 2500000000,
+    "purchase": 100000000,
+    "refund": 0
+  }
+}

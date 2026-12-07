@@ -1,0 +1,17 @@
+{
+  "accounts": [
+    { "accountId": "9", "openingBalance": 10151, "balance": 0, "feesPaid": 100 }
+  ],
+  "fees": {
+    "collected": 100
+  },
+  "applied": [
+    { "txId": "pay", "type": "purchase", "amount": 10051, "fee": 100 }
+  ],
+  "rejected": [],
+  "totals": {
+    "topup": 0,
+    "purchase": 10051,
+    "refund": 0
+  }
+}

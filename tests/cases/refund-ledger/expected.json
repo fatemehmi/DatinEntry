@@ -1,0 +1,32 @@
+{
+  "accounts": [
+    { "accountId": "A", "openingBalance": 110, "balance": 101, "feesPaid": 10 },
+    { "accountId": "B", "openingBalance": 0, "balance": 0, "feesPaid": 0 }
+  ],
+  "fees": {
+    "collected": 10
+  },
+  "applied": [
+    { "txId": "P", "type": "purchase", "amount": 100, "fee": 10 },
+    { "txId": "part", "type": "refund", "amount": 60, "fee": 0 },
+    { "txId": "rest", "type": "refund", "amount": 40, "fee": 0 },
+    { "txId": "top", "type": "topup", "amount": 1, "fee": 0 }
+  ],
+  "rejected": [
+    { "txId": "F", "reason": "unknown_original" },
+    { "txId": "X", "reason": "unknown_original" },
+    { "txId": "too", "reason": "refund_exceeds" },
+    { "txId": "over", "reason": "refund_exceeds" },
+    { "txId": "end", "reason": "refund_exceeds" },
+    { "txId": "ref", "reason": "unknown_original" },
+    { "txId": "bad", "reason": "insufficient_funds" },
+    { "txId": "rb", "reason": "unknown_original" },
+    { "txId": "rt", "reason": "unknown_original" },
+    { "txId": "neg", "reason": "invalid_amount" }
+  ],
+  "totals": {
+    "topup": 1,
+    "purchase": 100,
+    "refund": 100
+  }
+}

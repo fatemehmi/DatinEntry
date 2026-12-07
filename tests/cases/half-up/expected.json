@@ -1,0 +1,21 @@
+{
+  "accounts": [
+    { "accountId": "A", "openingBalance": 152300, "balance": 150000, "feesPaid": 2300 },
+    { "accountId": "a", "openingBalance": 152299, "balance": 152299, "feesPaid": 0 }
+  ],
+  "fees": {
+    "collected": 2300
+  },
+  "applied": [
+    { "txId": "P", "type": "purchase", "amount": 150000, "fee": 2300 },
+    { "txId": "F", "type": "refund", "amount": 150000, "fee": 0 }
+  ],
+  "rejected": [
+    { "txId": "Q", "reason": "insufficient_funds" }
+  ],
+  "totals": {
+    "topup": 0,
+    "purchase": 150000,
+    "refund": 150000
+  }
+}

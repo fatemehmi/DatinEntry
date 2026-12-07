@@ -1,0 +1,23 @@
+{
+  "feeBps": 0,
+  "feeRounding": 10,
+  "accounts": [
+    { "accountId": "A", "openingBalance": 0 }
+  ],
+  "txs": [
+    { "txId": "T", "type": "purchase", "accountId": "A", "amount": 10, "at": "2026-01-01T00:00:13Z" },
+    { "txId": "R", "type": "refund", "accountId": "A", "amount": 1, "at": "2026-01-01T00:00:12Z", "originalTxId": "P" },
+    { "txId": "R", "type": "refund", "accountId": "A", "amount": 1, "at": "2026-01-01T00:00:11Z" },
+    { "txId": "X", "type": "purchase", "accountId": "Z", "amount": -1, "at": "2026-01-01T00:00:10Z" },
+    { "txId": "Q", "type": "topup", "accountId": "Z", "amount": 0, "at": "2026-01-01T00:00:09Z" },
+    { "txId": "Q", "type": "topup", "accountId": "A", "amount": 0, "at": "2026-01-01T00:00:08Z" },
+    { "txId": "Q", "type": "topup", "accountId": "A", "amount": 0, "at": "2026-01-01T00:00:07Z" },
+    { "txId": "T", "type": "topup", "accountId": "A", "amount": 11, "at": "2026-01-01T00:00:06Z" },
+    { "txId": "T", "type": "topup", "accountId": "A", "amount": 11, "at": "2026-01-01T00:00:05Z" },
+    { "txId": "T", "type": "topup", "accountId": "A", "amount": 10, "at": "2026-01-01T00:00:04Z" },
+    { "txId": "T", "type": "topup", "accountId": "A", "amount": 10, "at": "2026-01-01T00:00:03Z" },
+    { "txId": "P", "type": "purchase", "accountId": "A", "amount": 5, "at": "2026-01-01T00:00:02Z" },
+    { "txId": "T", "type": "topup", "accountId": "A", "amount": 10, "at": "2026-01-01T00:00:01Z" },
+    { "txId": "P", "type": "purchase", "accountId": "A", "amount": 5, "at": "2026-01-01T00:00:00Z" }
+  ]
+}

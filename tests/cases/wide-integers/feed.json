@@ -1,0 +1,35 @@
+{
+  "feeBps": 1000,
+  "feeRounding": 10000,
+  "accounts": [
+    { "accountId": "A", "openingBalance": 0 }
+  ],
+  "txs": [
+    { "txId": "P", "type": "purchase", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:26Z" },
+    { "txId": "t24", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:24Z" },
+    { "txId": "t23", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:23Z" },
+    { "txId": "t22", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:22Z" },
+    { "txId": "t21", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:21Z" },
+    { "txId": "t20", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:20Z" },
+    { "txId": "t19", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:19Z" },
+    { "txId": "t18", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:18Z" },
+    { "txId": "t17", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:17Z" },
+    { "txId": "t16", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:16Z" },
+    { "txId": "t15", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:15Z" },
+    { "txId": "t14", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:14Z" },
+    { "txId": "t13", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:13Z" },
+    { "txId": "t12", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:12Z" },
+    { "txId": "t11", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:11Z" },
+    { "txId": "t10", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:10Z" },
+    { "txId": "t9", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:09Z" },
+    { "txId": "t8", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:08Z" },
+    { "txId": "t7", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:07Z" },
+    { "txId": "t6", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:06Z" },
+    { "txId": "t5", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:05Z" },
+    { "txId": "t4", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:04Z" },
+    { "txId": "t3", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:03Z" },
+    { "txId": "t2", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:02Z" },
+    { "txId": "t1", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:01Z" },
+    { "txId": "t0", "type": "topup", "accountId": "A", "amount": 100000000, "at": "2026-01-01T00:00:00Z" }
+  ]
+}

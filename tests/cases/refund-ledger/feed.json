@@ -1,0 +1,24 @@
+{
+  "feeBps": 1000,
+  "feeRounding": 1,
+  "accounts": [
+    { "accountId": "B", "openingBalance": 0 },
+    { "accountId": "A", "openingBalance": 110 }
+  ],
+  "txs": [
+    { "txId": "neg", "type": "refund", "accountId": "A", "amount": -1, "at": "2026-01-01T00:00:12Z", "originalTxId": "missing" },
+    { "txId": "rt", "type": "refund", "accountId": "A", "amount": 1, "at": "2026-01-01T00:00:11Z", "originalTxId": "top" },
+    { "txId": "top", "type": "topup", "accountId": "A", "amount": 1, "at": "2026-01-01T00:00:10Z" },
+    { "txId": "rb", "type": "refund", "accountId": "A", "amount": 1, "at": "2026-01-01T00:00:09Z", "originalTxId": "bad" },
+    { "txId": "bad", "type": "purchase", "accountId": "A", "amount": 100, "at": "2026-01-01T00:00:08Z" },
+    { "txId": "ref", "type": "refund", "accountId": "A", "amount": 1, "at": "2026-01-01T00:00:07Z", "originalTxId": "part" },
+    { "txId": "end", "type": "refund", "accountId": "A", "amount": 1, "at": "2026-01-01T00:00:06Z", "originalTxId": "P" },
+    { "txId": "rest", "type": "refund", "accountId": "A", "amount": 40, "at": "2026-01-01T00:00:05Z", "originalTxId": "P" },
+    { "txId": "over", "type": "refund", "accountId": "A", "amount": 41, "at": "2026-01-01T00:00:04Z", "originalTxId": "P" },
+    { "txId": "part", "type": "refund", "accountId": "A", "amount": 60, "at": "2026-01-01T00:00:03Z", "originalTxId": "P" },
+    { "txId": "too", "type": "refund", "accountId": "A", "amount": 101, "at": "2026-01-01T00:00:02Z", "originalTxId": "P" },
+    { "txId": "X", "type": "refund", "accountId": "B", "amount": 1, "at": "2026-01-01T00:00:01Z", "originalTxId": "P" },
+    { "txId": "P", "type": "purchase", "accountId": "A", "amount": 100, "at": "2026-01-01T00:00:00Z" },
+    { "txId": "F", "type": "refund", "accountId": "A", "amount": 1, "at": "2026-01-01T00:00:00Z", "originalTxId": "P" }
+  ]
+}
