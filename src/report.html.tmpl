@@ -6,6 +6,7 @@
 <title>گزارش تسویه کارت</title>
 <style>
 * { box-sizing: border-box }
+html, body, main, table { direction: rtl; text-align: right }
 body { margin: 0; background: #f5f6f2; color: #172f30; font: 16px/1.7 Tahoma, sans-serif }
 main { max-width: 1240px; margin: auto; padding: 48px clamp(16px,4vw,48px) }
 h1,h2,p,dl,dd { margin: 0 }
@@ -21,8 +22,11 @@ small,.unit { font-weight: normal }
 .heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 18px 22px }
 .unit { color: #4b6361 }
 .scroll { overflow-x: auto }
-table { width: 100%; border-collapse: collapse; text-align: start; font-variant-numeric: tabular-nums }
-th,td { padding: 11px 22px; text-align: start; border-top: 1px solid #e1e7e2; white-space: nowrap }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+th,td { padding: 11px 14px; text-align: right; border-top: 1px solid #e1e7e2; overflow-wrap: anywhere }
+bdi[dir="ltr"] { unicode-bidi: isolate }
+.count { font-size: 15px; color: #47605c; white-space: nowrap }
+.no-rows { padding: 12px 22px 18px }
 thead { background: #eef3ef; color: #385551; font-size: 14px }
 tbody th { font-family: Consolas, monospace; font-weight: normal }
 ul { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 0; padding: 0 22px 15px }
@@ -30,31 +34,37 @@ ul:empty { display: none }
 li { background: #faf0e8; color: #723b23; border-radius: 6px; padding: 2px 9px; font-size: 13px }
 li b { margin-inline-start: 4px }
 [data-k="empty"] { padding: 12px 18px; background: #e6eee8; border-inline-start: 3px solid #286460; margin-bottom: 16px }
-@media (max-width: 600px) {
+@media (max-width: 780px) {
   main { padding: 24px 12px }
   .metrics { grid-template-columns: 1fr 1fr }
   .metric:first-child { grid-column: span 2 }
   .heading,th,td { padding: 10px 12px }
+  table,tbody,tr { display: block }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  tbody tr { padding: 10px 14px; border-top: 1px solid #cedbd5 }
+  tbody tr:nth-child(even) { background: #f8faf8 }
+  tbody th,tbody td { display: grid; grid-template-columns: minmax(80px, 34%) minmax(0, 1fr); align-items: baseline; gap: 8px; padding: 3px 0; border: 0; font-size: 14px }
+  tbody [data-label]::before { content: attr(data-label); color: #47605c; font: 13px/1.7 Tahoma,sans-serif }
 }
 </style>
 </head>
-<body>
-<main>
+<body dir="rtl">
+<main dir="rtl">
 <h1>گزارش تسویه کارت</h1>
 $empty
 <dl class="metrics">$metrics</dl>
 <section class="panel" aria-labelledby="accounts-title">
-<div class="heading"><h2 id="accounts-title">مانده حساب‌ها</h2><span class="unit">مبالغ به تومان</span></div>
-<div class="scroll"><table aria-labelledby="accounts-title">
-<thead><tr><th>شناسه حساب</th><th>موجودی اول</th><th>تغییر خالص</th><th>موجودی نهایی</th><th>کارمزد پرداختی</th></tr></thead>
-<tbody>$accounts</tbody></table></div>
+<div class="heading"><h2 id="accounts-title">مانده حساب‌ها <span class="count">($account_count حساب)</span></h2><span class="unit">مبالغ به تومان</span></div>
+$accounts
 </section>
 <section class="panel" aria-labelledby="rejected-title">
-<div class="heading"><h2 id="rejected-title">تراکنش‌های ردشده</h2></div>
+<div class="heading"><h2 id="rejected-title">تراکنش‌های ردشده <span class="count">($rejected_count ردیف)</span></h2><span class="unit">مبالغ به تومان</span></div>
 <ul>$reasons</ul>
-<div class="scroll"><table aria-labelledby="rejected-title">
-<thead><tr><th>شناسه تراکنش</th><th>دلیل رد</th></tr></thead>
-<tbody>$rejected</tbody></table></div>
+$rejected
+</section>
+<section class="panel" aria-labelledby="applied-title">
+<div class="heading"><h2 id="applied-title">تراکنش‌های اعمال‌شده <span class="count">($applied_count ردیف)</span></h2><span class="unit">مبالغ به تومان</span></div>
+$applied
 </section>
 </main>
 </body>

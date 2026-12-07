@@ -15,6 +15,9 @@ REASONS = {
     "out_of_window": "خارج از مهلت",
 }
 DIGITS = str.maketrans("0123456789,-", "۰۱۲۳۴۵۶۷۸۹٬−")
+KINDS = {"topup": "شارژ", "purchase": "خرید", "refund": "استرداد"}
+ACCOUNT_COLUMNS = ("شناسه حساب", "موجودی اول", "تغییر خالص", "موجودی نهایی", "کارمزد پرداختی")
+TX_COLUMNS = ("شناسه تراکنش", "حساب", "نوع", "مبلغ", "خرید مرجع", "زمان ثبت با آفست")
 
 
 def number(value):
@@ -28,18 +31,49 @@ def metric(key, label, value, unit="تومان"):
     )
 
 
-def account_row(account):
-    account_id = escape(account["accountId"])
-    delta = account["balance"] - account["openingBalance"]
-    sign = "+" if delta > 0 else ""
+def ltr(value):
+    return f'<bdi dir="ltr">{escape(value)}</bdi>'
+
+
+def table(columns, rows, title, empty):
+    header = "".join(f'<th scope="col">{label}</th>' for label in columns)
+    body = []
+    for attributes, values in rows:
+        cells = [f'<th scope="row" data-label="{columns[0]}">{values[0]}</th>']
+        cells.extend(
+            f'<td data-label="{label}">{value}</td>'
+            for label, value in zip(columns[1:], values[1:], strict=True)
+        )
+        body.append(f'<tr{attributes}>{"".join(cells)}</tr>')
+    if not body:
+        return f'<p class="no-rows">{empty}</p>'
     return (
-        f'<tr data-account="{account_id}"><th scope="row"><bdi>{account_id}</bdi></th>'
-        f'<td>{number(account["openingBalance"])}</td><td><bdi>{sign}{number(delta)}</bdi></td>'
-        f'<td><strong>{number(account["balance"])}</strong></td><td>{number(account["feesPaid"])}</td></tr>'
+        f'<div class="scroll"><table aria-labelledby="{title}">'
+        f'<thead><tr>{header}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
     )
 
 
-def render(result):
+def account_row(account):
+    account_id = account["accountId"]
+    delta = account["balance"] - account["openingBalance"]
+    sign = "+" if delta > 0 else ""
+    return f' data-account="{escape(account_id)}"', (
+        ltr(account_id), number(account["openingBalance"]), ltr(sign + number(delta)),
+        f'<strong>{number(account["balance"])}</strong>', number(account["feesPaid"]),
+    )
+
+
+def transaction_row(tx, outcome):
+    detail = REASONS[outcome["reason"]] if "reason" in outcome else number(outcome["fee"])
+    return "", (
+        ltr(tx["txId"]), ltr(tx["accountId"]), KINDS[tx["type"]], ltr(number(tx["amount"])),
+        ltr(tx["originalTxId"]) if tx.get("originalTxId") else "—",
+        ltr(tx["at"].replace("T", " ")), detail,
+    )
+
+
+def render(result, applied_rows, rejected_rows):
+    applied = result["applied"]
     rejected = result["rejected"]
     counts = Counter(row["reason"] for row in rejected)
     totals = result["totals"]
@@ -50,19 +84,24 @@ def render(result):
         metric("totals.refund", "مجموع استرداد", totals["refund"]),
         metric("rejected.count", "تراکنش ردشده", len(rejected), "ردیف"),
     ]
-    template = Template(Path(__file__).with_name("report.html").read_text(encoding="utf-8"))
+    template = Template(Path(__file__).with_name("report.html.tmpl").read_text(encoding="utf-8"))
     return template.substitute(
         metrics="".join(metrics),
+        account_count=number(len(result["accounts"])),
+        applied_count=number(len(applied)),
+        rejected_count=number(len(rejected)),
         empty='<p data-k="empty">تراکنشی برای تسویه ثبت نشده است.</p>'
         if not result["applied"] and not rejected else "",
-        accounts="".join(map(account_row, result["accounts"]))
-        or '<tr><td colspan="5">حسابی ثبت نشده است.</td></tr>',
+        accounts=table(ACCOUNT_COLUMNS, map(account_row, result["accounts"]),
+                       "accounts-title", "حسابی ثبت نشده است."),
+        applied=table(TX_COLUMNS + ("کارمزد",),
+                      (transaction_row(tx, row) for tx, row in zip(applied_rows, applied, strict=True)),
+                      "applied-title", "تراکنش اعمال‌شده‌ای وجود ندارد."),
         reasons="".join(
             f'<li data-k="reason.{code}" data-v="{count}">{REASONS[code]} <b>{number(count)}</b></li>'
             for code, count in counts.items()
         ),
-        rejected="".join(
-            f'<tr><th scope="row"><bdi>{escape(row["txId"])}</bdi></th><td>{REASONS[row["reason"]]}</td></tr>'
-            for row in rejected
-        ) or '<tr><td colspan="2">تراکنش ردشده‌ای وجود ندارد.</td></tr>',
+        rejected=table(TX_COLUMNS + ("دلیل رد",),
+                       (transaction_row(tx, row) for tx, row in zip(rejected_rows, rejected, strict=True)),
+                       "rejected-title", "تراکنش ردشده‌ای وجود ندارد."),
     )

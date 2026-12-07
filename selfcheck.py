@@ -419,6 +419,20 @@ def posix(path):
     return os.path.abspath(path).replace("\\", "/")
 
 
+def bash_command():
+    if os.name == "nt":
+        # Native Python passes Windows paths to the scripts. Use Git Bash when
+        # available, even if Windows would otherwise launch its WSL shim.
+        git = shutil.which("git.exe")
+        if git:
+            git_root = os.path.dirname(os.path.dirname(git))
+            git_bash = os.path.join(git_root, "bin", "bash.exe")
+            if os.path.isfile(git_bash):
+                return git_bash
+        return shutil.which("bash.exe") or "bash"
+    return "bash"
+
+
 # ---------------------------------------------------------------------------
 # project scan
 # ---------------------------------------------------------------------------
@@ -880,7 +894,7 @@ def run_cmd(cmd, cwd, timeout, env_extra=None):
 def entry_cmd(kind, feed, outdir):
     f, o = posix(feed), posix(outdir)
     if kind == "bash":
-        return ["bash", "run.sh", f, o]
+        return [bash_command(), "run.sh", f, o]
     if kind == "make":
         return ["make", "-s", "run", "FEED=" + f, "OUT=" + o]
     return ["pwsh", "-File", "run.ps1", f, o]
@@ -1374,7 +1388,7 @@ def check_html(case, outdir, result, rep, state):
 def run_cases(entry, cases, rep, keep):
     rep.section("اجرای ورودی‌ها با run.sh")
     kind, cwd = entry
-    if kind == "bash" and not shutil.which("bash"):
+    if kind == "bash" and not shutil.which(bash_command()):
         rep.fail("دستور bash پیدا نشد. selfcheck را در Git Bash یا WSL اجرا کنید.")
         return
     if kind == "make" and not shutil.which("make"):
@@ -1443,7 +1457,7 @@ def run_test_sh(root, rep):
     if not os.path.isfile(path):
         return
     rep.section("test.sh")
-    r = run_cmd(["bash", "test.sh"], root, TEST_SH_TIMEOUT)
+    r = run_cmd([bash_command(), "test.sh"], root, TEST_SH_TIMEOUT)
     if r.status == "timeout":
         rep.fail("test.sh بیشتر از %d ثانیه طول کشید." % TEST_SH_TIMEOUT)
     elif r.status != "ok" or r.code != 0:

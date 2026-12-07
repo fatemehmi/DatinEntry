@@ -13,7 +13,7 @@ class Purchase:
     at: datetime
 
 
-def settle(feed):
+def settle_with_rows(feed):
     accounts = {
         row["accountId"]: {**row, "balance": row["openingBalance"], "feesPaid": 0}
         for row in feed["accounts"]
@@ -22,6 +22,8 @@ def settle(feed):
     purchases = {}
     applied = []
     rejected = []
+    applied_rows = []
+    rejected_rows = []
     totals = {"topup": 0, "purchase": 0, "refund": 0}
     window = timedelta(days=feed["refundWindowDays"]) if "refundWindowDays" in feed else None
 
@@ -73,11 +75,19 @@ def settle(feed):
         reason = apply(tx, at)
         if reason is not None:
             rejected.append({"txId": tx["txId"], "reason": reason})
+            rejected_rows.append(tx)
+        else:
+            applied_rows.append(tx)
 
-    return {
+    result = {
         "accounts": [accounts[key] for key in sorted(accounts)],
         "fees": {"collected": sum(account["feesPaid"] for account in accounts.values())},
         "applied": applied,
         "rejected": rejected,
         "totals": totals,
     }
+    return result, applied_rows, rejected_rows
+
+
+def settle(feed):
+    return settle_with_rows(feed)[0]
